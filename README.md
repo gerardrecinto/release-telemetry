@@ -1,5 +1,7 @@
 # release-telemetry
 
+**Live site:** [https://gerardrecinto.github.io/release-telemetry/](https://gerardrecinto.github.io/release-telemetry/)
+
 [![CI](https://github.com/gerardrecinto/release-telemetry/actions/workflows/ci.yml/badge.svg)](https://github.com/gerardrecinto/release-telemetry/actions/workflows/ci.yml)
 
 Release health on New Relic, as code: a C# tool that records a deployment on an entity, a Ruby audit that checks alert definitions before they ship, and Terraform that builds the alert policy from the same YAML.
