@@ -1,0 +1,10 @@
+AllCops:
+  NewCops: enable
+  TargetRubyVersion: 3.1
+  SuggestExtensions: false
+  Exclude: ["vendor/**/*", "lib/alert_audit.rb", "bin/alert-audit", "spec/alert_audit_spec.rb"]
+Style/StringLiterals: {EnforcedStyle: double_quotes}
+Style/Documentation: {Enabled: false}
+Layout/LineLength: {Max: 150}
+Metrics: {Enabled: false}
+Style/Semicolon: {AllowAsExpressionSeparator: true}

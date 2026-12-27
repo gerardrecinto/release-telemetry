@@ -1,0 +1,10 @@
+# One file per service. Terraform builds the monitors, SLO and dashboard from it.
+service: orders-api
+env: prod
+team: orders
+kafka_group: orders-worker
+notify: "@pagerduty-orders"
+runbook: https://github.com/gerardrecinto/release-telemetry/blob/main/docs/DATADOG.md
+slo:
+  target: 99.9
+  days: 30

@@ -1,0 +1,20 @@
+# Helm values for the Datadog Agent: helm install datadog datadog/datadog -f agent-values.yaml
+# Create the key first: kubectl create secret generic datadog --from-literal api-key=...
+datadog:
+  apiKeyExistingSecret: datadog
+  site: datadoghq.com
+  clusterName: orders-prod
+  tags: ["env:prod"]
+  logs:
+    enabled: true
+    containerCollectAll: true
+  apm:
+    portEnabled: true
+  dogstatsd:
+    useHostPort: true
+    nonLocalTraffic: true
+  otlp:
+    receiver:
+      protocols:
+        http:
+          enabled: true

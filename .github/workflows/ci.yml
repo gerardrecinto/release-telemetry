@@ -12,9 +12,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ruby/setup-ruby@v1
-        with: {ruby-version: "3.3", bundler-cache: true, working-directory: ruby}
+        with: {ruby-version: "3.4", bundler-cache: true, working-directory: ruby}
       - run: bundle exec rspec
+      - run: bundle exec rubocop
       - run: ruby bin/alert-audit
+      - name: The README example finds errors and exits 1
+        run: |
+          ruby bin/relcheck logs spec/fixtures/orders-api.log && exit 1 || test $? -eq 1
   dotnet:
     runs-on: ubuntu-latest
     defaults: {run: {working-directory: dotnet}}
@@ -33,3 +37,13 @@ jobs:
       - run: terraform fmt -check
       - run: terraform init -backend=false
       - run: terraform validate
+  datadog:
+    runs-on: ubuntu-latest
+    defaults: {run: {working-directory: datadog}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with: {terraform_version: "1.17.3"}
+      - run: terraform fmt -check -recursive
+      - run: terraform init -backend=false -input=false
+      - run: terraform test

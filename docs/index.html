@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>release-telemetry</title><meta name="description" content="New Relic release health as code: C# deployment marker, Ruby alert audit, Terraform alert policy from one YAML."><link rel="icon" href="data:,">
+<title>release-telemetry: release checks in Ruby, Datadog alerts as code</title><meta name="description" content="New Relic release health as code: C# deployment marker, Ruby alert audit, Terraform alert policy from one YAML."><link rel="icon" href="data:,">
 <meta name="color-scheme" content="light dark">
 <style>
 :root{--bg:#f8fafc;--fg:#0f172a;--mut:#475569;--card:#ffffffd9;--line:#cbd5e1;--link:#0e7490;--code:#eef2f7}
@@ -49,10 +49,19 @@ html.pl header,html.pl nav{backdrop-filter:blur(12px);-webkit-backdrop-filter:bl
 /* polish:end */
 </style>
 </head><body>
-<header class="top"><b>release-telemetry</b><a href="#s0">Run it</a><a href="#s1">What is in it</a><a href="#s2">Design choices</a><a href="#s3">What is verified</a><a class="gh" href="https://github.com/gerardrecinto/release-telemetry">GitHub</a></header>
-<div class="hero"><h1>release-telemetry</h1><p>New Relic release health as code: C# deployment marker, Ruby alert audit, Terraform alert policy from one YAML.</p><p>Release health on New Relic, as code: a C# tool that records a deployment on an entity, a Ruby audit that checks alert definitions before they ship, and Terraform that builds the alert policy from the same YAML.</p><div class="cta"><a class="btn p" href="https://github.com/gerardrecinto/release-telemetry">View the code</a><a class="btn" href="#s0">Get started</a></div></div>
+<header class="top"><b>release-telemetry</b><a href="#ruby">Ruby tool</a><a href="#datadog">Datadog</a><a href="#s1">What is in it</a><a href="#s2">Design choices</a><a href="#s3">What is verified</a><a class="gh" href="https://github.com/gerardrecinto/release-telemetry">GitHub</a></header>
+<div class="hero"><h1>release-telemetry</h1><p>Checks to run around a release: a Ruby tool that reads logs, waits for the new version and lists Terraform drift, plus alerts as code for Datadog and New Relic.</p><div class="cta"><a class="btn p" href="https://github.com/gerardrecinto/release-telemetry">View the code</a><a class="btn" href="#ruby">Try it</a></div></div>
 <main>
-<section id="s0"><h2>Run it</h2><div class="card"><pre><code>git clone https://github.com/gerardrecinto/release-telemetry &amp;&amp; cd release-telemetry
+<section id="ruby"><h2>One file of logs, two real problems</h2><div class="card"><pre><code>git clone https://github.com/gerardrecinto/release-telemetry &amp;&amp; cd release-telemetry
+ruby/bin/relcheck logs ruby/spec/fixtures/orders-api.log</code></pre>
+<pre><code>4 errors in 7 lines, 1 lines not understood
+    3  orders-api: timeout after 3002 ms calling 10.0.4.17:5432
+       first 2026-12-27T18:00:04Z | last 2026-12-27T18:00:09Z | version 1.4.2 | trace 7f3a9c
+    1  billing-worker: login failed password=[hidden] for job 881
+       first 2026-12-27T18:00:07Z | last 2026-12-27T18:00:07Z</code></pre>
+<p>Recorded output. Lines that differ only by a number or an address land in one group, and the password is hidden. Needs Ruby 3.1 or newer, no gems.</p></div></section>
+<section id="datadog"><h2>Datadog as code</h2><div class="card"><p>One YAML file becomes six monitors, a 99.9% SLO, a fast-burn alert and a dashboard with deploy markers. Errors, latency and a full connection pool page someone. Causes such as CPU throttling do not. Tested with a mocked provider, not applied to a Datadog account.</p><p><a href="https://github.com/gerardrecinto/release-telemetry/tree/main/datadog">Terraform</a> &middot; <a href="https://github.com/gerardrecinto/release-telemetry/blob/main/docs/DATADOG.md">What to do when each one fires</a></p></div></section>
+<section id="s0"><h2>Run every test</h2><div class="card"><pre><code>git clone https://github.com/gerardrecinto/release-telemetry &amp;&amp; cd release-telemetry
 # Ruby audit and specs (Ruby 3.x)
 (cd ruby &amp;&amp; bundle install &amp;&amp; bundle exec rspec &amp;&amp; ruby bin/alert-audit)
 # C# tests and a dry run (.NET 8 SDK)

@@ -1,0 +1,7 @@
+{"timestamp":"2026-12-27T18:00:01Z","level":"info","service":"orders-api","version":"1.4.2","message":"started"}
+{"timestamp":"2026-12-27T18:00:04Z","level":"error","service":"orders-api","version":"1.4.2","message":"timeout after 3002 ms calling 10.0.4.17:5432","trace_id":"7f3a9c"}
+{"timestamp":"2026-12-27T18:00:05Z","level":"error","service":"orders-api","version":"1.4.2","message":"timeout after 3010 ms calling 10.0.4.18:5432","trace_id":"81bd02"}
+{"timestamp":"2026-12-27T18:00:06Z","level":"warn","service":"orders-api","version":"1.4.2","message":"pool at 95 percent"}
+2026-12-27T18:00:07Z ERROR billing-worker login failed password=hunter2 for job 881
+{"timestamp":"2026-12-27T18:00:09Z","level":"error","service":"orders-api","version":"1.4.2","message":"timeout after 3001 ms calling 10.0.4.17:5432","trace_id":"9e11f4"}
+  at pool.rb:41 (stack trace line)
