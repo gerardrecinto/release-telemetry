@@ -1,2 +1,6 @@
+# frozen_string_literal: true
+
 source "https://rubygems.org"
+# Tests and lint only. relcheck and alert-audit use nothing outside the standard library.
 gem "rspec", "~> 3.13"
+gem "rubocop", "~> 1.60", require: false
